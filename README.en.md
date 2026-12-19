@@ -6,7 +6,7 @@
 
 ## Which order changed when both scores stayed at 9/10?
 
-[Interactive alignment lab](https://whwebeb65-del.github.io/agentsource-examples/#en) · [Offline three-CSV trial](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip) · [Column mapping, fixtures and expected results](acceptance/three-tables/README.md)
+[Interactive alignment lab](https://whwebeb65-del.github.io/agentsource-examples/#en) · [Offline three-CSV trial](https://github.com/whwebeb65-del/agentsource-examples/releases/download/v1.4.0/three-table-trial.zip) · [Column mapping, fixtures and expected results](acceptance/three-tables/README.md)
 
 Extract and open `trial.html` locally. Join the three shuffled CSVs on their sample IDs. Order 4 is fixed while order 7 regresses. Try one field on up to 10 de-identified rows per file. No account or model key required. The interface is in Chinese.
 
