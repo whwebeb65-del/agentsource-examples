@@ -1,0 +1,11 @@
+{
+  "minRows": 10,
+  "minPassBps": 9500,
+  "maxRegressed": 0,
+  "maxCriticalRows": 0,
+  "minCoverageBps": 10000,
+  "criticalFields": [
+    "paid",
+    "amount_fen"
+  ]
+}

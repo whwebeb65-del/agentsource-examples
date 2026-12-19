@@ -2,6 +2,12 @@
 
 [Compare two sets of order extractions in your browser](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [Free browser tools](https://agent-source-lab.whwebeb65.chatgpt.site/en/) · [中文说明](README.md)
 
+## A 99.9% aggregate can hide a 90% segment
+
+[Run the 10-row example](acceptance/channel/README.md) · [Change one delivery field online](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance?case=channel) · [Download sample review reports](https://agent-source-lab.whwebeb65.chatgpt.site/samples/team-output.zip)
+
+The segment has a 95% threshold. Run the original and corrected fixtures with the same policy. Both use synthetic orders and the existing offline runner. [Report feedback with a synthetic fixture](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=acceptance.md).
+
 ## Block a release even when accuracy rises from 97% to 99%
 
 [Try the batch review](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance) · [Input and policy guide in Chinese](acceptance/README.md) · [Offline browser tool](https://agent-source-lab.whwebeb65.chatgpt.site/samples/order-review.zip)
@@ -117,7 +123,7 @@ node examples.mjs
 npm test
 ```
 
-The repository includes 50 tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
+The repository includes 53 tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
 
 ## Import the examples
 

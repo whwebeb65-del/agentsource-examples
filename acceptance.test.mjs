@@ -33,3 +33,39 @@ test('built-in reports agree with provided fixtures and omit example identifiers
    assert.doesNotMatch(out.stdout,/SO-700017|T-017|电话联系/);
  }
 });
+
+const segment=name=>runBatch(file('channel/'+name),'csv',file('channel/rules.json'));
+test('a 99.9% overall pass rate hides one failing row in a 10-order segment',()=>{
+ const report=segment('channel.csv');
+ assert.equal(report.summary.total,10);
+ assert.equal(report.summary.after,9);
+ assert.equal(report.summary.regressed,0);
+ assert.equal(report.summary.hidden,1);
+ assert.equal(report.issues[0].row,7);
+ assert.equal(report.passed,false);
+ assert.deepEqual(report.checks.filter(c=>!c.passed).map(c=>c.id),['passRate']);
+ assert.equal(report.rules.minPassBps,9500);
+ assert.equal((990+report.summary.after)/(990+report.summary.total),0.999);
+});
+test('correcting a single delivery cell passes the same threshold',()=>{
+ const csv=file('channel/channel.csv');
+ const fixed=file('channel/corrected.csv');
+ const lines=csv.trim().split(/\r?\n/);
+ const column=lines[0].split(',').indexOf('新版.delivery');
+ assert.notEqual(column,-1);
+ const target=lines[7].split(',');
+ assert.equal(target[0],'R-997');
+ assert.equal(target[column],'配送');
+ target[column]='自提';
+ assert.equal(csv.replace(lines[7],target.join(',')),fixed);
+ const good=segment('corrected.csv');
+ assert.equal(good.passed,true);assert.equal(good.summary.after,10);assert.equal(good.summary.hidden,0);
+});
+test('the channel CLI exposes a single failure then none in JUnit, without business values',()=>{
+ for(const [name,status] of [['channel.csv',1],['corrected.csv',0]]){
+   const cli=spawnSync(process.execPath,['acceptance/acceptance.mjs','acceptance/channel/'+name,'acceptance/channel/rules.json','--format','junit'],{encoding:'utf8'});
+   assert.equal(cli.status,status);
+   assert.ok(cli.stdout.includes('tests="6" failures="'+status+'"'));
+   assert.doesNotMatch(cli.stdout,/R-997|未付款|备注漏提|配送/);
+ }
+});

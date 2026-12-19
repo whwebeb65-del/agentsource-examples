@@ -4,6 +4,12 @@
 
 [在浏览器里对比两版订单提取结果](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [实战示例索引](https://agent-source-lab.whwebeb65.chatgpt.site/examples) · [B 站订单示例](https://t.bilibili.com/1283587432119271425)
 
+## 总体 999/1000，小渠道 9/10
+
+[复跑渠道 B 的 10 单](acceptance/channel/README.md) · [在线修改第 997 单](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance?case=channel) · [查看四类验收输出](https://agent-source-lab.whwebeb65.chatgpt.site/teams)
+
+同一个合成批次，99.9% 的总通过率会掩盖小渠道里的配送错误。先用仓库自带的脚本复现拦截，再用同一份规则核验修正表。只需改一个单元格。欢迎用[合成样例反馈](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=acceptance.md)，请勿提交实际业务数据。
+
 ## 通过率从 97% 提到 99%，为什么不能上线？
 
 [在浏览器验收这批订单](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance) · [规则与接入指南](acceptance/README.md) · [单文件离线复核](https://agent-source-lab.whwebeb65.chatgpt.site/samples/order-review.zip)
@@ -166,7 +172,7 @@ JSON.parse('{"id":"9007199254740993"}').id // '9007199254740993'
 
 源栈提供订单对比、长 ID 转换和 8 款基础浏览器工具，包括JSON、Unix 时间戳、Base64、URL 解析、SHA-256、长度、光子能量、频率与周期。输入在浏览器内处理，页面提供来源与适用范围；没有远程计算 API。
 
-这个仓库提供独立的学习示例，完整网站源码与工程资料包不在这里发布。示例由 AI 辅助编写，已通过仓库内列出的 50 项测试。用于生产前，请按实际业务要求独立验证。
+这个仓库提供独立的学习示例，完整网站源码与工程资料包不在这里发布。示例由 AI 辅助编写，已通过仓库内列出的 53 项测试。用于生产前，请按实际业务要求独立验证。
 
 如需反馈，请提交与这些示例有关的 Issue，或到上方 B 站动态留言。引用这些原创例子时请注明源栈与具体版本。第三方规范适用其各自条款。
 
