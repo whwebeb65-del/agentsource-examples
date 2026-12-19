@@ -2,6 +2,12 @@
 
 [Compare two sets of order extractions in your browser](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [Free browser tools](https://agent-source-lab.whwebeb65.chatgpt.site/en/) · [中文说明](README.md)
 
+## Both orders match, yet the release is blocked
+
+Both predictions match a blank reference on the second order. Only one payment label has usable evidence. Fill that label, then fix the prediction and watch the result change.
+
+[Reproduce all three decisions](acceptance/coverage/README.md) · [Step through the example](https://agent-source-lab.whwebeb65.chatgpt.site/teams#coverage)
+
 ## A 99.9% aggregate can hide a 90% segment
 
 [Run the 10-row example](acceptance/channel/README.md) · [Change one delivery field online](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance?case=channel) · [Download sample review reports](https://agent-source-lab.whwebeb65.chatgpt.site/samples/team-output.zip)

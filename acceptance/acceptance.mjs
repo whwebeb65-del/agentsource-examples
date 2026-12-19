@@ -342,7 +342,11 @@ function rate(id,label,part,total,min){
 function within(id,label,actual,max){
   return {id,label,actual:String(actual),target:'≤ '+max,passed:actual<=max};
 }
-const missing=v=>v===undefined?'missing':v===null?'nulls':typeof v==='string'&&!v.trim()?'blank':null;
+// Coverage only. Do not normalize or strip characters in a value comparison.
+export function blankReference(v){
+  return typeof v==='string'&&!/[^\s\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}\u2800]/u.test(v);
+}
+const missing=v=>v===undefined?'missing':v===null?'nulls':blankReference(v)?'blank':null;
 export function runBatch(text,format,ruleText){
   const rules=rulesFrom(ruleText);
   const lines=batchRows(text,format);

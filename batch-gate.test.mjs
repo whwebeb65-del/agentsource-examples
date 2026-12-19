@@ -155,3 +155,15 @@ test('process all 10000 orders, include a final-row failure and reject 10001',()
   assert.equal(report.issues[0].row,10000);
   assert.throws(()=>check([...rows,order('extra',{paid:true})]),/10,000/);
 });
+
+test('coverage excludes invisible-only labels but keeps booleans and zero',()=>{
+ const labels=['\u200b','\u2060','\u0000','\u2800',' \uFE0F',false,0,'已付款'];
+ const run=check(labels.map((paid,i)=>order(String(i),{paid})));
+ assert.equal(run.passed,false);
+ assert.equal(run.summary.after,8);
+ assert.equal(run.coverage[0].present,3);
+ assert.equal(run.coverage[0].blank,5);
+ const different=check([order('x',{paid:'a\u200bb'},{paid:'a\u200bb'},{paid:'ab'})]);
+ assert.equal(different.coverage[0].present,1);
+ assert.equal(different.summary.criticalRows,1);
+});

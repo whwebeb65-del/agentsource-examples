@@ -4,6 +4,12 @@
 
 [在浏览器里对比两版订单提取结果](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [实战示例索引](https://agent-source-lab.whwebeb65.chatgpt.site/examples) · [B 站订单示例](https://t.bilibili.com/1283587432119271425)
 
+## 两单都与参考一致，为什么验收仍失败？
+
+第 2 单的参考答案和两版输出都留空，付款状态只覆盖了一半。补齐参考后，一致数从 2 降到 1，才看见原来的漏提。
+
+[三步复现与退出码](acceptance/coverage/README.md) · [在线切换三个阶段](https://agent-source-lab.whwebeb65.chatgpt.site/teams#coverage)
+
 ## 总体 999/1000，小渠道 9/10
 
 [复跑渠道 B 的 10 单](acceptance/channel/README.md) · [在线修改第 997 单](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance?case=channel) · [查看四类验收输出](https://agent-source-lab.whwebeb65.chatgpt.site/teams)
@@ -26,7 +32,7 @@ node acceptance/acceptance.mjs acceptance/corrected.jsonl acceptance/rules.json 
 - [规则文件](acceptance/rules.json)控制最少样本量、通过率、退步上限、关键错单上限和每个关键字段的参考覆盖率。每次最多 10,000 条，另有字符限制。
 - [复核表](acceptance/expected.csv)按样本序号定位。评审看 [Markdown 摘要](acceptance/expected.md)，构建流程读取退出码和 [JUnit XML](acceptance/expected.xml)。请只使用脱敏样本，报告保留规则字段名。
 - [单号验收](guides/order-id-check.mjs)可独立运行。两份字符串单号都能通过示例接口的格式检查，对照原始单号才能找出错号。
-- 如果团队想合并多套表头、按业务线设规则，或接入已有构建流程，可用[企业试点需求单](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance#pilot)整理范围。免费示例无需购买，试点按需求另行沟通。
+- 如果团队想合并多套表头、按业务线设规则，或接入已有构建流程，可用[企业试点需求单](https://agent-source-lab.whwebeb65.chatgpt.site/teams#contact)整理范围。免费示例无需购买，试点按需求另行沟通。
 
 ## 两版都答对了 10/12，哪两单退步了？
 

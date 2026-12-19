@@ -69,3 +69,15 @@ test('the channel CLI exposes a single failure then none in JUnit, without busin
    assert.doesNotMatch(cli.stdout,/R-997|未付款|备注漏提|配送/);
  }
 });
+test('agreement and coverage are independent on the two-order example',()=>{
+ const folder='acceptance/coverage/';
+ for(const [fixture,code,after,present,critical] of [['1-gap',1,2,1,0],['2-reference',1,1,2,1],['3-fixed',0,2,2,0]]){
+  const cli=spawnSync(process.execPath,['acceptance/acceptance.mjs',folder+fixture+'.csv',folder+'rules.json','--format','json'],{encoding:'utf8'});
+  assert.equal(cli.status,code);
+  const run=JSON.parse(cli.stdout);
+  assert.equal(run.summary.after,after);
+  assert.equal(run.coverage[0].present,present);
+  assert.equal(run.summary.criticalRows,critical);
+  assert.doesNotMatch(cli.stdout,/DEMO-0|未付款|已付款/);
+ }
+});
