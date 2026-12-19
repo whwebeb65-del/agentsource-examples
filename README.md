@@ -4,6 +4,8 @@
 
 [在浏览器里对比两版订单提取结果](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [实战示例索引](https://agent-source-lab.whwebeb65.chatgpt.site/examples) · [B 站订单示例](https://t.bilibili.com/1283587432119271425)
 
+[团队试点公开咨询](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) · 选择通用场景即可，无需赞助。请勿公开真实订单、公司信息或联系方式。
+
 ## 两单都与参考一致，为什么验收仍失败？
 
 第 2 单的参考答案和两版输出都留空，付款状态只覆盖了一半。补齐参考后，一致数从 2 降到 1，才看见原来的漏提。

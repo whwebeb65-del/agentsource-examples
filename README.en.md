@@ -2,6 +2,8 @@
 
 [Compare two sets of order extractions in your browser](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [Free browser tools](https://agent-source-lab.whwebeb65.chatgpt.site/en/) · [中文说明](README.md)
 
+[Ask about the team workflow](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) in a public issue. Select a generic scenario only. Never include company details, credentials, real records or contact information.
+
 ## Both orders match, yet the release is blocked
 
 Both predictions match a blank reference on the second order. Only one payment label has usable evidence. Fill that label, then fix the prediction and watch the result change.
