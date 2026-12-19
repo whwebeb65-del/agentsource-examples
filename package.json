@@ -5,5 +5,5 @@
   "type": "module",
   "description": "Batch acceptance checks for AI order extraction, CSV and JSONL fixtures, JUnit reports and reproducible examples for timestamps, UTF-8, URL parameters and JSON precision.",
   "engines": {"node": ">=22"},
-  "scripts": {"test": "node --test examples.test.mjs order-regression.test.mjs field-reviews.test.mjs order-sheet.test.mjs acceptance.test.mjs batch-gate.test.mjs", "demo": "node examples.mjs"}
+  "scripts": {"test": "node --test examples.test.mjs order-regression.test.mjs field-reviews.test.mjs order-sheet.test.mjs acceptance.test.mjs batch-gate.test.mjs alignment.test.mjs", "demo": "node examples.mjs"}
 }

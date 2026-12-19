@@ -1,0 +1,13 @@
+# AgentSource · Order alignment lab
+
+Compare the same ten synthetic delivery predictions by position or by shared order ID. No account, model calls, file access or personal inputs. A positional match on different orders does not measure model accuracy.
+
+- [English demo](./#en)
+- [中文演示](./#zh)
+- [Standalone JavaScript module](./alignment.js)
+- [Synthetic CSV fixtures](https://github.com/whwebeb65-del/agentsource-examples/tree/main/acceptance/three-tables)
+- [Tests](https://github.com/whwebeb65-del/agentsource-examples/blob/main/alignment.test.mjs)
+
+WebMCP action agentsource_check_alignment takes variant (original, fixed or missing) and mode (position or id). It only reads built-in synthetic fixtures. Use the same controls manually in browsers without WebMCP.
+
+With original data, position yields one matching value in each version and id yields nine. With id, T-004 is corrected and T-007 is a new error. With fixed and id the candidate matches all ten. With missing, scores are null and valid is false in both modes.

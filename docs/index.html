@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Order alignment lab · AgentSource</title>
+  <meta name="description" content="Reproduce a row alignment error in AI extraction evaluation. Inspect ten shuffled orders by position and by ID. A standalone WebMCP example.">
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="AgentSource">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0c6450"/><path d="m8 12 10-5 10 5-10 5zm0 6 10 5 10-5M8 24l10 5 10-5" stroke="#d3ffdb" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+      AgentSource
+    </a>
+    <nav><a href="https://github.com/whwebeb65-del/agentsource-examples/tree/main/acceptance/three-tables" data-i="csv">Source CSVs ↗</a><button id="lang" lang="zh-CN" type="button">中文</button></nav>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <div>
+        <b class="eyebrow" data-i="label">AI EVALUATION　 /　 10 SYNTHETIC ORDERS</b>
+        <h1 data-i="title">What if the rows moved?</h1>
+        <p data-i="intro">The same delivery predictions can match 1 or 9 orders out of 10. Switch the matching rule to find out why.</p>
+      </div>
+      <div class="settings">
+        <label for="variant" data-i="dataset">Candidate data</label>
+        <select id="variant">
+          <option value="original" data-i="orig">Original predictions</option>
+          <option value="fixed" data-i="fix">Correct T-007</option>
+          <option value="missing" data-i="miss">Remove T-007</option>
+        </select>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to compare the synthetic orders.</noscript>
+    <section class="board" aria-labelledby="alignment">
+      <div class="boardHeader">
+        <div class="switch">
+          <h2 id="alignment" data-i="align">Match records</h2>
+          <div role="group" aria-labelledby="alignment">
+            <button id="position" aria-pressed="true" data-i="line">By position</button>
+            <button id="id" aria-pressed="false" data-i="key">By order ID</button>
+          </div>
+        </div>
+        <div class="numbers" aria-live="polite" aria-atomic="true">
+          <span><small data-i="old">Baseline matches</small><strong id="before">—</strong></span>
+          <span><small data-i="new">Candidate matches</small><strong id="after">—</strong></span>
+        </div>
+      </div>
+      <p id="reason" role="status"></p>
+      <div id="grid" role="group" aria-label="Reference rows"></div>
+      <div class="explain" id="explain" hidden>
+        <h3 id="chosen"></h3>
+        <div id="cards"></div>
+        <p id="verdict"></p>
+      </div>
+    </section>
+    <div class="notes">
+      <div><h2 data-i="proof">Reproduce the result</h2>
+        <p data-i="how">Select T-007. Match by order ID, then switch to the corrected data. Change to the missing order to see why scoring stops.</p>
+        <a class="source" href="https://github.com/whwebeb65-del/agentsource-examples/tree/main/docs" data-i="source">Inspect source code ↗</a>
+      </div>
+      <div><h2 data-i="agent">Run with WebMCP</h2>
+        <p id="agentStatus"></p><pre><code id="query"></code></pre>
+        <small data-i="limits">Only the included fixtures run. The action reads no files and does not change the page.</small>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap"><span data-i="footer">One delivery field · Synthetic data · No model calls</span><a href="https://github.com/whwebeb65-del/agentsource-examples" rel="noreferrer">GitHub ↗</a></footer>
+</body>
+</html>
