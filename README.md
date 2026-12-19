@@ -6,6 +6,12 @@
 
 [团队试点公开咨询](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) · 选择通用场景即可，无需赞助。请勿公开真实订单、公司信息或联系方式。
 
+## 三张表顺序不同，怎么知道 AI 改错了哪一单？
+
+[离线试对三份 CSV](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip) · [列映射与反例](acceptance/three-tables/README.md) · [查看分组验收与自动复验](https://agent-source-lab.whwebeb65.chatgpt.site/teams)
+
+两版都对了 9 单。用编号对齐后，第 4 单修好了，第 7 单却又错了。解压打开 `trial.html` 即可重现。也能换成三份脱敏 CSV，每表最多 10 条、核对 1 个字段，全程在本机完成。
+
 ## 两单都与参考一致，为什么验收仍失败？
 
 第 2 单的参考答案和两版输出都留空，付款状态只覆盖了一半。补齐参考后，一致数从 2 降到 1，才看见原来的漏提。
