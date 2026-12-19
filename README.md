@@ -2,7 +2,7 @@
 
 [English documentation](README.en.md) · [English website overview](https://agent-source-lab.whwebeb65.chatgpt.site/en/)
 
-[在浏览器里对比两版订单提取结果](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [实战示例索引](https://agent-source-lab.whwebeb65.chatgpt.site/examples) · [B 站反馈](https://t.bilibili.com/1259475524404641816)
+[在浏览器里对比两版订单提取结果](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [实战示例索引](https://agent-source-lab.whwebeb65.chatgpt.site/examples) · [B 站订单示例](https://t.bilibili.com/1283587432119271425)
 
 ## 两版都答对了 10/12，哪两单退步了？
 
@@ -15,6 +15,14 @@ node guides/order-regression.mjs guides/orders.jsonl
 ```
 
 预期结果为旧版 **10/12**、新版 **10/12**，其中 **2 单退步，2 单修复**。示例特意保留退步，进程应返回 `1`。
+
+### 不写代码也能找到新错项
+
+[表格复核](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json?mode=sheet)中点击「试用这三单」，展开 A-001。这单两版都错，旧版抄错备注，新版修好备注却把未付款写成已付款。只看整单退步会漏掉这次变化。
+
+- 在 Excel 或 WPS 中打开 [UTF-8 模板](guides/orders-template.tsv)，按「样本编号、参考.字段、旧版.字段、新版.字段」填表。长单号列应先设为文本。连表头一起粘贴，空格会保留，空单元格按空字符串处理。
+- 表格按文本比较。要区分布尔值和字符串，请用 JSON 模式。[只测一份回答](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json?mode=one)可以先从一题开始。请勿把客户资料发到公开仓库。
+- 想让每个新增差异路径都触发退出码 1，执行 `node guides/order-regression.mjs --fail-on-path guides/orders.jsonl`。父级结构变化也会改变路径，需结合字段含义复核。
 
 ### 换成自己的数据
 
@@ -138,9 +146,9 @@ JSON.parse('{"id":"9007199254740993"}').id // '9007199254740993'
 
 ## About the project / 关于源栈
 
-源栈提供 8 款免费浏览器工具：JSON、Unix 时间戳、Base64、URL 解析、SHA-256、长度、光子能量、频率与周期。输入在浏览器内处理，页面提供来源与适用范围；没有远程计算 API。
+源栈提供订单对比、长 ID 转换和 8 款基础浏览器工具，包括JSON、Unix 时间戳、Base64、URL 解析、SHA-256、长度、光子能量、频率与周期。输入在浏览器内处理，页面提供来源与适用范围；没有远程计算 API。
 
-这个仓库提供独立的学习示例，完整网站源码与工程资料包不在这里发布。示例由 AI 辅助编写，已通过仓库内列出的 17 项测试；这不是生产审计或任意场景正确性的保证。
+这个仓库提供独立的学习示例，完整网站源码与工程资料包不在这里发布。示例由 AI 辅助编写，已通过仓库内列出的 35 项测试。用于生产前，请按实际业务要求独立验证。
 
 如需反馈，请提交与这些示例有关的 Issue，或到上方 B 站动态留言。引用这些原创例子时请注明源栈与具体版本。第三方规范适用其各自条款。
 

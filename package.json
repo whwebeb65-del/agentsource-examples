@@ -1,9 +1,9 @@
 {
   "name": "agentsource-examples",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Local JSONL regression checks for order extraction and reproducible examples for timestamps, UTF-8, URL parameters and JSON precision.",
   "engines": {"node": ">=22"},
-  "scripts": {"test": "node --test examples.test.mjs order-regression.test.mjs", "demo": "node examples.mjs"}
+  "scripts": {"test": "node --test examples.test.mjs order-regression.test.mjs field-reviews.test.mjs order-sheet.test.mjs", "demo": "node examples.mjs"}
 }

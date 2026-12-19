@@ -14,6 +14,14 @@ node guides/order-regression.mjs guides/orders.jsonl
 
 Expect **10/12 before**, **10/12 after**, **2 regressions** and **2 fixes**. The sample deliberately includes regressions, so the process exits with code `1`.
 
+### Try the spreadsheet example
+
+Open [spreadsheet review](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json?mode=sheet) and select **试用这三单**. Order A-001 fails both times. The new response fixes the note but changes an unpaid order to paid. An order-level regression count alone misses this change.
+
+- Open the [UTF-8 TSV template](guides/orders-template.tsv) in a spreadsheet. Set long identifiers to text before typing. Paste the complete range with Chinese headers. Whitespace is significant and blank cells are empty strings.
+- The sheet compares text. Use [single response mode](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json?mode=one) to check typed JSON values. Keep customer data out of public issues.
+- Run `node guides/order-regression.mjs --fail-on-path guides/orders.jsonl` to exit with code 1 for any newly differing path. Changes to a parent object can also change the paths. Review the underlying values.
+
 ### Use your own data
 
 The browser tool supplies a blind prompt for all 12 cases. Save the two responses as before.jsonl and after.jsonl with a string id and an output value per line. Run `node guides/order-regression.mjs guides/orders.jsonl before.jsonl after.jsonl`. Matching uses IDs and rejects missing or duplicate records. Run the ten regression tests with `node --test order-regression.test.mjs`.
@@ -92,7 +100,7 @@ node examples.mjs
 npm test
 ```
 
-The repository includes 17 tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
+The repository includes 35 tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
 
 ## Import the examples
 
@@ -124,7 +132,7 @@ A long identifier that is not used in calculations can be represented as a strin
 
 ## The website
 
-AgentSource provides eight free browser-local tools with documented rules, sources and limits. The English page is an overview; full tool interfaces and guides are currently in Simplified Chinese. Preset links contain public example IDs rather than visitor input.
+AgentSource provides an order comparison lab, a long ID converter and eight free browser-local utilities with documented rules, sources and limits. The English page is an overview; full tool interfaces and guides are currently in Simplified Chinese. Preset links contain public example IDs rather than visitor input.
 
 In compatible browsers, an open tool page also exposes a WebMCP calculation action. It uses the same validated, visible form workflow. The website does not offer a remote calculation API. [Read the browser-agent guide](https://agent-source-lab.whwebeb65.chatgpt.site/agents.html).
 

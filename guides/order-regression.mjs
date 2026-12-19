@@ -51,7 +51,7 @@ function print(v){
   return v instanceof Decimal?v.raw:JSON.stringify(v);
 }
 const pathPart=k=>/^[a-zA-Z_$][\w$]*$/.test(k)?'.'+k:'['+JSON.stringify(k)+']';
-function compare(a,b){
+function compare(a,b,paths){
   const entries=[];
   let total=0;
   function diff(x,y,p){
@@ -66,6 +66,7 @@ function compare(a,b){
       if(type==='number'?x.key===y.key:x===y)return;
     }
     total++;
+    paths?.add(p);
     if(entries.length<6)entries.push({path:p,expected:print(x),got:print(y)});
   }
   diff(a,b,'$');
@@ -76,16 +77,24 @@ function records(input,fields,label){
   if(typeof input!=='string'||input.length>MAX)throw Error(label+'最多 100 万字符。');
   const text=input.trim().replace(/^\x60{3}(?:jsonl?|ndjson)?[ \t]*\r?\n([\s\S]*)\r?\n\x60{3}$/i,'$1');
   const rows=new Map();
-  for(const [n,line] of text.split(/\r\n?|\n/).entries()){
+  let inputLines;
+  const list=text.startsWith('[');
+  if(list){
+    let array;
+    try{array=parse(text);}catch(e){throw Error(label+'的 JSON 数组无法读取。'+e.message);}
+    if(array.length>1000)throw Error(label+'最多 1000 条。');
+    inputLines=array.map(print);
+  }else inputLines=text.split(/\r\n?|\n/);
+  for(const [n,line] of inputLines.entries()){
     if(!line.trim())continue;
     try{
       if(line.length>30000||rows.size>=1000)throw Error('最多 1000 条，每行最多 30,000 字符。');
       const v=parse(line);
       if(kind(v)!=='object'||typeof v.id!=='string'||!v.id.trim()||v.id.length>120||/[\x00-\x1f\x7f]/.test(v.id))throw Error('id 应为非空字符串，最多 120 字符。');
-      if(rows.has(v.id))throw Error('id 重复。');
+      if(rows.has(v.id))throw Error('id 重复，编号为 '+JSON.stringify(v.id)+'。');
       for(const key of fields)if(!Object.hasOwn(v,key))throw Error('缺少 '+key+' 字段。');
       rows.set(v.id,{v,line});
-    }catch(e){throw Error(label+'第 '+(n+1)+' 行 · '+e.message);}
+    }catch(e){throw Error(label+'第 '+(n+1)+(list?' 项 · ':' 行 · ')+e.message);}
   }
   if(!rows.size)throw Error(label+'为空。');
   return rows;
@@ -98,33 +107,88 @@ export function makeTask(input){
     ...Array.from(cases.values(),({v})=>print({id:v.id,source:v.source,task:v.task}))].join('\n');
 }
 
+function align(refs,actual,label){
+  const missing=[...refs.keys()].filter(id=>!actual.has(id));
+  const extra=[...actual.keys()].filter(id=>!refs.has(id));
+  if(!missing.length&&!extra.length)return;
+  const list=ids=>ids.slice(0,4).map(x=>JSON.stringify(x)).join('、')+(ids.length>4?' 等 '+ids.length+' 项':'');
+  throw Error(label+'的编号未对齐。'+(missing.length?'缺少 '+list(missing)+'。':'')+(extra.length?'多出 '+list(extra)+'。':''));
+}
+
+export function gradeOne(input,answer){
+  const refs=records(input,['expected'],'样本');
+  if(refs.size!==1)throw Error('请先选取一条参考样本。');
+  if(typeof answer!=='string'||answer.length>30000)throw Error('单题回答最多 30,000 字符。');
+  const clean=answer.trim().replace(/^\x60{3}(?:json)?[ \t]*\r?\n([\s\S]*)\r?\n\x60{3}$/i,'$1');
+  let output;
+  try{output=parse(clean);}catch(e){throw Error('请粘贴一份完整 JSON 对象。'+e.message);}
+  if(kind(output)!=='object')throw Error('这道题需要一个 JSON 对象。');
+  const id=refs.keys().next().value;
+  return evaluateSingle(input,print({id,output}));
+}
+
+export function evaluateSingle(input,answer){
+  const refs=records(input,['expected'],'样本'),predictions=records(answer,['output'],'回答');
+  align(refs,predictions,'回答');
+  const rows=[];
+  let passed=0,errors=0;
+  for(const [id,{v}] of refs){
+    const now=compare(v.expected,predictions.get(id).v.output);
+    if(!now.total)passed++;
+    errors+=now.total;
+    rows.push({id,source:typeof v.source==='string'?v.source:'',state:now.total?'error':'pass',now});
+  }
+  return {single:true,summary:{total:rows.length,pass:passed,error:rows.length-passed,errors},rows};
+}
+
+function pathsExcept(a,b){
+  const paths=[];
+  let count=0;
+  for(const path of a)if(!b.has(path)){
+    count++;
+    if(paths.length<6)paths.push(path);
+  }
+  return {count,paths};
+}
+
 export function evaluate(input,before,after){
   const pair=before!==undefined||after!==undefined;
   const refs=records(input,pair?['expected']:['expected','before','after'],'样本');
   const old=pair?records(before,['output'],'旧版'):null;
   const fresh=pair?records(after,['output'],'新版'):null;
-  if(pair)for(const [key,set] of [['旧版',old],['新版',fresh]]){
-    if(set.size!==refs.size||Array.from(refs.keys()).some(id=>!set.has(id)))throw Error(key+'的 id 必须与样本逐一对应。应有 '+refs.size+' 条，收到 '+set.size+' 条。');
-  }
+  if(pair){align(refs,old,'旧版');align(refs,fresh,'新版');}
+  const fieldChanges={added:0,resolved:0,rowsWithNewPaths:0,hiddenByFailedRows:0};
   const summary={total:refs.size,before:0,after:0,regressed:0,fixed:0,failed:0,stable:0};
   const rows=[];
   for(const [id,{v,line}] of refs){
     const a=pair?old.get(id).v.output:v.before,b=pair?fresh.get(id).v.output:v.after;
-    const prev=compare(v.expected,a),now=compare(v.expected,b);
+    const oldPaths=new Set(),newPaths=new Set();
+    const prev=compare(v.expected,a,oldPaths),now=compare(v.expected,b,newPaths);
+    const added=pathsExcept(newPaths,oldPaths),resolved=pathsExcept(oldPaths,newPaths);
+    fieldChanges.added+=added.count;
+    fieldChanges.resolved+=resolved.count;
+    if(added.count){
+      fieldChanges.rowsWithNewPaths++;
+      if(prev.total)fieldChanges.hiddenByFailedRows++;
+    }
     const state=prev.total?(now.total?'failed':'fixed'):(now.total?'regressed':'stable');
     summary[state]++;
     if(!prev.total)summary.before++;
     if(!now.total)summary.after++;
     const raw=pair?print({...v,before:a,after:b}):line;
     if(raw.length>30000)throw Error('合并后单条超过 30,000 字符。请缩短输出后重试。');
-    rows.push({id,source:typeof v.source==='string'?v.source:'',state,prev,now,raw});
+    rows.push({id,source:typeof v.source==='string'?v.source:'',state,prev,now,raw,added,resolved});
   }
   if(pair&&rows.reduce((n,r)=>n+r.raw.length+1,0)>MAX)throw Error('合并后超过 100 万字符，请分批检查。');
-  return {summary,rows};
+  return {summary,rows,fieldChanges};
 }
 
 export function reportJSON(result){
-  return JSON.stringify({summary:result.summary,rows:result.rows.map(({id,state,prev,now})=>({
+  if(result.single)return JSON.stringify({mode:'single',summary:result.summary,rows:result.rows.map(({id,state,now})=>({
+    id,state,errors:now.total,paths:now.entries.map(e=>e.path)
+  }))},null,2);
+  return JSON.stringify({summary:result.summary,fieldChanges:result.fieldChanges,rows:result.rows.map(({id,state,prev,now,added,resolved})=>({
+    added,resolved,
     id,state,beforeErrors:prev.total,afterErrors:now.total,
     beforePaths:prev.entries.map(e=>e.path),afterPaths:now.entries.map(e=>e.path)
   }))},null,2);
@@ -136,14 +200,16 @@ if(typeof process!=='undefined'&&process.versions?.node&&process.argv[1]){
     try{
       const {readFileSync,statSync}=await import('node:fs');
       const files=process.argv.slice(2);
-      if(![1,3].includes(files.length))throw Error('node order-regression.mjs orders.jsonl [before.jsonl after.jsonl]');
+      const checkPaths=files[0]==='--fail-on-path';
+      if(checkPaths)files.shift();
+      if(![1,3].includes(files.length))throw Error('node order-regression.mjs [--fail-on-path] orders.jsonl [before.jsonl after.jsonl]');
       const data=files.map(file=>{
         if(statSync(file).size>4*MAX)throw Error('文件过大。');
         return readFileSync(file,'utf8');
       });
       const result=evaluate(...data);
       console.log(reportJSON(result));
-      process.exitCode=result.summary.regressed?1:0;
+      process.exitCode=(checkPaths?result.fieldChanges.added:result.summary.regressed)?1:0;
     }catch(e){console.error(e.message);process.exitCode=2;}
   }
 }
