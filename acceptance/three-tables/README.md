@@ -1,6 +1,6 @@
 # 两版都是 9/10，哪一单变了？
 
-[下载三表离线试对包](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip) · [查看试用范围](https://agent-source-lab.whwebeb65.chatgpt.site/teams#trial) · [一张合并表的免费验收工具](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance)
+[在线对齐实验](https://whwebeb65-del.github.io/agentsource-examples/#zh) · [下载三表离线试对包](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip) · [查看试用范围](https://agent-source-lab.whwebeb65.chatgpt.site/teams#trial) · [一张合并表的免费验收工具](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance)
 
 三份 CSV 来自同一批合成订单。表头不同，行序不同。直接对比文件行号会把不同的订单配成一对。
 
@@ -25,7 +25,7 @@
 
 ## Same score, different orders
 
-[Download the offline trial](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip), extract the ZIP, and open `trial.html` in a modern browser. The interface is in Chinese. Use the first button to run the built-in example. To verify the fixtures yourself, select the three files above, map each ID and delivery column as shown, and run the comparison. Reference row 4 is fixed while row 7 regresses. Both versions match 9 out of 10 references. Change only T-007 in a copy of the candidate to 自提 and rerun for 10/10. Delete that row and check that the comparison rejects a missing ID.
+[Compare by position and ID](https://whwebeb65-del.github.io/agentsource-examples/#en) or [download the offline trial](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip), extract the ZIP, and open `trial.html` in a modern browser. The interface is in Chinese. Use the first button to run the built-in example. To verify the fixtures yourself, select the three files above, map each ID and delivery column as shown, and run the comparison. Reference row 4 is fixed while row 7 regresses. Both versions match 9 out of 10 references. Change only T-007 in a copy of the candidate to 自提 and rerun for 10/10. Delete that row and check that the comparison rejects a missing ID.
 
 Use de-identified UTF-8 CSV files only. The trial compares a single field across 1 to 10 rows per file, up to 1 MB and 256 columns each. Processing is local. Keep any public questions synthetic.
 

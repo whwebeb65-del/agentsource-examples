@@ -6,9 +6,11 @@
 
 ## Which order changed when both scores stayed at 9/10?
 
-[Offline three-CSV trial](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip) · [Column mapping, fixtures and expected results](acceptance/three-tables/README.md)
+[Interactive alignment lab](https://whwebeb65-del.github.io/agentsource-examples/#en) · [Offline three-CSV trial](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip) · [Column mapping, fixtures and expected results](acceptance/three-tables/README.md)
 
 Extract and open `trial.html` locally. Join the three shuffled CSVs on their sample IDs. Order 4 is fixed while order 7 regresses. Try one field on up to 10 de-identified rows per file. No account or model key required. The interface is in Chinese.
+
+In browsers with WebMCP, call `agentsource_check_alignment` with `{"variant":"original","mode":"id"}`. Switch just the mode to `"position"` and both counts fall from 9 to 1. Set the variant to `"missing"` to get null scores. The controls and read-only action use the same local function. Run `node --test alignment.test.mjs` to check the fixtures against the CSV files.
 
 ## Both orders match, yet the release is blocked
 
