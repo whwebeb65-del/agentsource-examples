@@ -1,10 +1,53 @@
 # AgentSource Examples · 源栈实战示例
 
-[English documentation](README.en.md) · [English website overview](https://agent-source-lab.maple-poppy-4553.chatgpt.site/en/)
+[English documentation](README.en.md) · [English website overview](https://agent-source-lab.whwebeb65.chatgpt.site/en/)
 
-小工具也要把边界讲清楚。这里提供可直接运行的 JavaScript 学习示例，帮助核对时间单位、中文编码、URL 重复参数与 JSON 大整数。
+[在浏览器里对比两版订单提取结果](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [实战示例索引](https://agent-source-lab.whwebeb65.chatgpt.site/examples) · [B 站反馈](https://t.bilibili.com/1259475524404641816)
 
-**[打开源栈免费工具](https://agent-source-lab.maple-poppy-4553.chatgpt.site/)** · **[实战示例索引](https://agent-source-lab.maple-poppy-4553.chatgpt.site/examples.html)** · [B站项目介绍与反馈](https://t.bilibili.com/1259475524404641816)
+## 两版都答对了 10/12，哪两单退步了？
+
+改完提示词，新版修好了两单，也把原本答对的两单改错了。总分没变。用 [12 条中文合成订单](guides/orders.jsonl) 跑一次 [A/B 回归检查](guides/order-regression.mjs)，可以按订单找到这四处变化。两版输出都是为教学构造的，不能用作真实模型跑分。
+
+在仓库根目录用 Node.js 22+ 运行，无需联网或安装依赖。
+
+```sh
+node guides/order-regression.mjs guides/orders.jsonl
+```
+
+预期结果为旧版 **10/12**、新版 **10/12**，其中 **2 单退步，2 单修复**。示例特意保留退步，进程应返回 `1`。
+
+### 换成自己的数据
+
+在网页点「测两个模型」，复制不含答案的 12 道题。把两次回答分别保存为 before.jsonl 和 after.jsonl，每行包含字符串 id 和 JSON 值 output，然后运行 `node guides/order-regression.mjs guides/orders.jsonl before.jsonl after.jsonl`。程序按 id 对齐，漏号与重号都会报错。执行 `node --test order-regression.test.mjs` 可运行 10 项回归检查。
+
+JSONL 每行放一个对象。`id` 标识用例，`source` 可选，用来记录原文。`expected`、`before`、`after` 分别填入标准答案、旧版输出和新版输出，直接使用 JSON 值，支持嵌套。下面这单把布尔值写成了字符串。
+
+```json
+{"id":"demo-01","source":"订单 0012，尚未付款","expected":{"id":"0012","paid":false},"before":{"paid":false,"id":"0012"},"after":{"id":"0012","paid":"false"}}
+```
+
+两版分别与标准答案逐字段精确比较。对象键的顺序无关，数组元素顺序、字段类型和值都必须一致。
+
+| 退出码 | 含义 |
+| --- | --- |
+| `0` | 没有退步，仍可能存在两版都答错的订单 |
+| `1` | 至少一单从正确变成错误，即使总分提高也会触发 |
+| `2` | 数据有误，先检查输入文件 |
+
+## AI 返回了 `"false"`，为什么订单显示已付款？
+
+JavaScript 把非空字符串当作真值，所以 `Boolean("false")` 的结果是 `true`。在仓库根目录用 Node.js 22+ 运行[订单示例](guides/ai-json-order.mjs)，无需安装依赖或联网。
+
+```sh
+node guides/ai-json-order.mjs
+```
+
+| AI 输出 | 检查结果 |
+| --- | --- |
+| `{"paid":"false","amount":39,"note":"待核"}` | 缺少 `id`，`paid` 应为布尔值，多出 `note` |
+| `{"id":"0012","paid":false,"amount":39}` | 结构通过，订单号保留前导零 |
+
+这个单订单示例只核对字段和类型，实际付款状态还要向支付系统核实。
 
 ## 先在自己的电脑跑通两次 HTTP 请求
 
@@ -24,15 +67,15 @@
 
 ## URL 参数为什么少了一个 tag？
 
-[中文教程](guides/url-parameters.md) · [English walkthrough](guides/url-parameters.en.md) · [一键运行网页预设](https://agent-source-lab.maple-poppy-4553.chatgpt.site/tools/url.html?example=url-tags)。比较 `get`、`getAll` 和 `Object.fromEntries`，再复现查询串中加号与空格的差别，以及直接拼接 Base64 的问题。运行 `node guides/url-parameters-demo.mjs` 可核对 9 个断言；没有第三方依赖或网络请求。
+[中文教程](guides/url-parameters.md) · [English walkthrough](guides/url-parameters.en.md) · [一键运行网页预设](https://agent-source-lab.whwebeb65.chatgpt.site/tools/url.html?example=url-tags)。比较 `get`、`getAll` 和 `Object.fromEntries`，再复现查询串中加号与空格的差别，以及直接拼接 Base64 的问题。运行 `node guides/url-parameters-demo.mjs` 可核对 9 个断言；没有第三方依赖或网络请求。
 
-[28 秒视频与完整文字稿](https://agent-source-lab.maple-poppy-4553.chatgpt.site/guides/url-duplicates.html#url-video-title)已上线，也可在 [B站观看](https://www.bilibili.com/video/BV1nZna65Es4/)。含 AI 辅助制作、本机合成语音、原创排版与网页截图；网页端无需注册，附可选中文字幕。
+[28 秒视频与完整文字稿](https://agent-source-lab.whwebeb65.chatgpt.site/guides/url-duplicates.html#url-video-title)已上线，也可在 [B站观看](https://www.bilibili.com/video/BV1nZna65Es4/)。含 AI 辅助制作、本机合成语音、原创排版与网页截图；网页端无需注册，附可选中文字幕。
 
 ## 网页更新：直接看见 JSON 数值风险
 
-[免费 JSON 工具](https://agent-source-lab.maple-poppy-4553.chatgpt.site/tools/json.html)现在会对比原始数字与浏览器数值表示，提示舍入、不安全整数、溢出、下溢及负零，并可定位输入。试试 `{"id":9007199254740993}`，再将 ID 改为字符串比较。首页快速体验和支持的浏览器代理也提供相同提醒。
+[免费 JSON 工具](https://agent-source-lab.whwebeb65.chatgpt.site/tools/json.html)现在会对比原始数字与浏览器数值表示，提示舍入、不安全整数、溢出、下溢及负零，并可定位输入。试试 `{"id":9007199254740993}`，再将 ID 改为字符串比较。首页快速体验和支持的浏览器代理也提供相同提醒。
 
-这是网页体验的更新；本仓库示例接口保持原样。提醒不提供无损解析，不检测重复键，也不保证小数运算精确。[更新与范围说明](https://agent-source-lab.maple-poppy-4553.chatgpt.site/updates.html#json-number-warnings)。
+这是网页体验的更新；本仓库示例接口保持原样。提醒不提供无损解析，不检测重复键，也不保证小数运算精确。[更新与范围说明](https://agent-source-lab.whwebeb65.chatgpt.site/updates.html#json-number-warnings)。
 
 ## 新增：把四个边界放进一条请求
 
@@ -40,9 +83,9 @@
 
 教程也有 [English walkthrough](guides/request-boundaries.en.md)，包含同一份输入、可运行代码和预期结果。
 
-也可以直接打开[免费可编辑预演](https://agent-source-lab.maple-poppy-4553.chatgpt.site/cases/node-intake.html)，修改正常输入与反例，查看实际结果。需要整理好的 HTTP 服务、客户端和测试文件时，再看[独立工程包的文件清单与适用范围](https://agent-source-lab.maple-poppy-4553.chatgpt.site/products/integration-kit.html)。免费示例不需要购买。
+也可以直接打开[免费可编辑预演](https://agent-source-lab.whwebeb65.chatgpt.site/cases/node-intake.html)，修改正常输入与反例，查看实际结果。需要整理好的 HTTP 服务、客户端和测试文件时，再看[独立工程包的文件清单与适用范围](https://agent-source-lab.whwebeb65.chatgpt.site/products/integration-kit.html)。免费示例不需要购买。
 
-可直接取用[请求体 JSON](https://agent-source-lab.maple-poppy-4553.chatgpt.site/data/intake-request.json)，整份粘贴到预演即可运行；[含预期结果的完整示例](https://agent-source-lab.maple-poppy-4553.chatgpt.site/data/intake-example.json)用于核对输出，两者均免费。
+可直接取用[请求体 JSON](https://agent-source-lab.whwebeb65.chatgpt.site/data/intake-request.json)，整份粘贴到预演即可运行；[含预期结果的完整示例](https://agent-source-lab.whwebeb65.chatgpt.site/data/intake-example.json)用于核对输出，两者均免费。
 
 ## Run / 直接运行
 
@@ -91,13 +134,13 @@ JSON.parse('{"id":"9007199254740993"}').id // '9007199254740993'
 
 不参与计算的长 ID，适合在上下游都约定为字符串。普通 JSON 格式化不能恢复已经损失的精度。
 
-[57 秒实测讲解与完整文字稿](https://agent-source-lab.maple-poppy-4553.chatgpt.site/guides/json-integers.html#json-video-title) 对照数字 ID、字符串 ID 与溢出数值。视频为真实网页截图和原创讲解排版，含 AI 辅助制作及合成语音；无需注册，可直接在网页免费复现。
+[57 秒实测讲解与完整文字稿](https://agent-source-lab.whwebeb65.chatgpt.site/guides/json-integers.html#json-video-title) 对照数字 ID、字符串 ID 与溢出数值。视频为真实网页截图和原创讲解排版，含 AI 辅助制作及合成语音；无需注册，可直接在网页免费复现。
 
 ## About the project / 关于源栈
 
 源栈提供 8 款免费浏览器工具：JSON、Unix 时间戳、Base64、URL 解析、SHA-256、长度、光子能量、频率与周期。输入在浏览器内处理，页面提供来源与适用范围；没有远程计算 API。
 
-这个仓库提供独立的学习示例，完整网站源码与工程资料包不在这里发布。示例由 AI 辅助编写，已通过仓库内列出的 7 项测试；这不是生产审计或任意场景正确性的保证。
+这个仓库提供独立的学习示例，完整网站源码与工程资料包不在这里发布。示例由 AI 辅助编写，已通过仓库内列出的 17 项测试；这不是生产审计或任意场景正确性的保证。
 
 如需反馈，请提交与这些示例有关的 Issue，或到上方 B 站动态留言。引用这些原创例子时请注明源栈与具体版本。第三方规范适用其各自条款。
 

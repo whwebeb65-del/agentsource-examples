@@ -1,8 +1,51 @@
 # AgentSource Examples
 
-Reproducible JavaScript examples for small data-handling mistakes: timestamp units, UTF-8 Base64, repeated URL parameters, and JSON number precision.
+[Compare two sets of order extractions in your browser](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [Free browser tools](https://agent-source-lab.whwebeb65.chatgpt.site/en/) · [中文说明](README.md)
 
-[Free browser tools](https://agent-source-lab.maple-poppy-4553.chatgpt.site/en/) · [10 reproducible presets](https://agent-source-lab.maple-poppy-4553.chatgpt.site/examples.html) · [中文说明](README.md)
+## Both versions scored 10/12. Which two orders regressed?
+
+A prompt change fixed two orders and broke two that used to pass. The total stayed flat. Run the [A/B regression check](guides/order-regression.mjs) on [12 synthetic Chinese orders](guides/orders.jsonl) to find all four changes by order. Both sets of outputs are illustrative and say nothing about the performance of a real model.
+
+Run from the repository root with Node.js 22+. The check works offline without dependencies.
+
+```sh
+node guides/order-regression.mjs guides/orders.jsonl
+```
+
+Expect **10/12 before**, **10/12 after**, **2 regressions** and **2 fixes**. The sample deliberately includes regressions, so the process exits with code `1`.
+
+### Use your own data
+
+The browser tool supplies a blind prompt for all 12 cases. Save the two responses as before.jsonl and after.jsonl with a string id and an output value per line. Run `node guides/order-regression.mjs guides/orders.jsonl before.jsonl after.jsonl`. Matching uses IDs and rejects missing or duplicate records. Run the ten regression tests with `node --test order-regression.test.mjs`.
+
+Write one JSON object per line in a JSONL file. Use `id` for the case identifier and optionally include the original text in `source`. Supply the reference answer, old output and new output as JSON values in `expected`, `before` and `after`. Nested objects and arrays are supported. This order regressed because the new output quoted a boolean.
+
+```json
+{"id":"demo-01","source":"订单 0012，尚未付款","expected":{"id":"0012","paid":false},"before":{"paid":false,"id":"0012"},"after":{"id":"0012","paid":"false"}}
+```
+
+Each output is checked against the reference field by field. Object key order is ignored. Array order, types and values must match exactly.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | No regressions. Existing failures can remain. |
+| `1` | At least one previously correct order failed, even if the total improved. |
+| `2` | Invalid data. Check the input file. |
+
+## Why did `"false"` make the order look paid?
+
+JavaScript treats every nonempty string as truthy, so `Boolean("false")` returns `true`. Run the [order example](guides/ai-json-order.mjs) from the repository root with Node.js 22+. It runs offline with no dependencies.
+
+```sh
+node guides/ai-json-order.mjs
+```
+
+| AI output | Result |
+| --- | --- |
+| `{"paid":"false","amount":39,"note":"待核"}` | Missing `id`, wrong type for `paid`, unexpected `note` |
+| `{"id":"0012","paid":false,"amount":39}` | Shape accepted, leading zeros preserved |
+
+This single-order check covers keys and types. Verify actual payment status with your payment provider.
 
 ## Run two HTTP requests on your computer
 
@@ -22,23 +65,23 @@ Each video is about 30 seconds, with public sample data, AI-assisted original gr
 
 ## Walkthrough: why did one query parameter disappear?
 
-[English guide](guides/url-parameters.en.md) · [中文教程](guides/url-parameters.md) · [Open the browser preset](https://agent-source-lab.maple-poppy-4553.chatgpt.site/tools/url.html?example=url-tags). Compare `get`, `getAll`, and `Object.fromEntries`, then reproduce plus-to-space decoding and direct Base64 interpolation. Run `node guides/url-parameters-demo.mjs` for 9 assertions, with no dependencies or network requests.
+[English guide](guides/url-parameters.en.md) · [中文教程](guides/url-parameters.md) · [Open the browser preset](https://agent-source-lab.whwebeb65.chatgpt.site/tools/url.html?example=url-tags). Compare `get`, `getAll`, and `Object.fromEntries`, then reproduce plus-to-space decoding and direct Base64 interpolation. Run `node guides/url-parameters-demo.mjs` for 9 assertions, with no dependencies or network requests.
 
-A [28-second Chinese video and transcript](https://agent-source-lab.maple-poppy-4553.chatgpt.site/guides/url-duplicates.html#url-video-title) is available without registration, with optional Chinese captions. Also [watch on Bilibili](https://www.bilibili.com/video/BV1nZna65Es4/). The video uses AI-assisted original graphics, actual webpage screenshots, and local synthetic narration.
+A [28-second Chinese video and transcript](https://agent-source-lab.whwebeb65.chatgpt.site/guides/url-duplicates.html#url-video-title) is available without registration, with optional Chinese captions. Also [watch on Bilibili](https://www.bilibili.com/video/BV1nZna65Es4/). The video uses AI-assisted original graphics, actual webpage screenshots, and local synthetic narration.
 
 ## Website update: visible JSON number warnings
 
-The [free JSON tool](https://agent-source-lab.maple-poppy-4553.chatgpt.site/tools/json.html) now compares raw numeric tokens with the browser's serialized number representation. It flags rounding, unsafe integers, overflow, underflow and negative zero, and can select the original token. Try `{"id":9007199254740993}`, then quote the ID and compare. The homepage lab and compatible browser agents receive the same diagnostics. The interface is in Simplified Chinese.
+The [free JSON tool](https://agent-source-lab.whwebeb65.chatgpt.site/tools/json.html) now compares raw numeric tokens with the browser's serialized number representation. It flags rounding, unsafe integers, overflow, underflow and negative zero, and can select the original token. Try `{"id":9007199254740993}`, then quote the ID and compare. The homepage lab and compatible browser agents receive the same diagnostics. The interface is in Simplified Chinese.
 
-This is a website update; this repository's example APIs are unchanged. The warnings do not provide lossless parsing, duplicate-key detection or a guarantee of decimal arithmetic precision. [Release details and scope](https://agent-source-lab.maple-poppy-4553.chatgpt.site/updates.html#json-number-warnings).
+This is a website update; this repository's example APIs are unchanged. The warnings do not provide lossless parsing, duplicate-key detection or a guarantee of decimal arithmetic precision. [Release details and scope](https://agent-source-lab.whwebeb65.chatgpt.site/updates.html#json-number-warnings).
 
 ## New: one request, four boundaries
 
-Try the [free editable request preview](https://agent-source-lab.maple-poppy-4553.chatgpt.site/cases/node-intake.html): preserve a long string ID, declare timestamp units, decode UTF-8 Base64, and retain repeated query parameters. The preview and copyable walkthroughs in [English](guides/request-boundaries.en.md) and [Chinese](guides/request-boundaries.md) are free. The browser interface is currently in Simplified Chinese.
+Try the [free editable request preview](https://agent-source-lab.whwebeb65.chatgpt.site/cases/node-intake.html): preserve a long string ID, declare timestamp units, decode UTF-8 Base64, and retain repeated query parameters. The preview and copyable walkthroughs in [English](guides/request-boundaries.en.md) and [Chinese](guides/request-boundaries.md) are free. The browser interface is currently in Simplified Chinese.
 
-Use the free [request-body JSON](https://agent-source-lab.maple-poppy-4553.chatgpt.site/data/intake-request.json) to paste a complete runnable input into the preview. The separate [request-and-expected-result fixture](https://agent-source-lab.maple-poppy-4553.chatgpt.site/data/intake-example.json) is for checking the output; paste only its `request` property if using that file as input.
+Use the free [request-body JSON](https://agent-source-lab.whwebeb65.chatgpt.site/data/intake-request.json) to paste a complete runnable input into the preview. The separate [request-and-expected-result fixture](https://agent-source-lab.whwebeb65.chatgpt.site/data/intake-example.json) is for checking the output; paste only its `request` property if using that file as input.
 
-For developers who want organized local files, the [separate kit page](https://agent-source-lab.maple-poppy-4553.chatgpt.site/products/integration-kit.html) lists a Node.js HTTP server, client, 15 integration tests, eight utility modules and 64 base cases. The listed price is CNY 29 for one delivery via Afdian, which requires login. It is local learning material, without a hosted API, authentication, database or production security audit. No purchase is required to use this repository or the browser preview.
+For developers who want organized local files, the [separate kit page](https://agent-source-lab.whwebeb65.chatgpt.site/products/integration-kit.html) lists a Node.js HTTP server, client, 15 integration tests, eight utility modules and 64 base cases. The listed price is CNY 29 for one delivery via Afdian, which requires login. It is local learning material, without a hosted API, authentication, database or production security audit. No purchase is required to use this repository or the browser preview.
 
 ## Run locally
 
@@ -49,7 +92,7 @@ node examples.mjs
 npm test
 ```
 
-The repository includes seven tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
+The repository includes 17 tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
 
 ## Import the examples
 
@@ -77,13 +120,13 @@ JSON.parse('{"id":"9007199254740993"}').id; // '9007199254740993'
 
 A long identifier that is not used in calculations can be represented as a string by agreement across the entire data path. Converting an already-rounded number to a string cannot recover its original digits.
 
-[Watch the 57-second comparison and read the transcript](https://agent-source-lab.maple-poppy-4553.chatgpt.site/guides/json-integers.html#json-video-title): numeric IDs, string IDs, and numeric overflow. The Chinese video combines actual webpage screenshots with original explanatory graphics, AI-assisted composition, and synthetic narration. The browser tool is free and requires no registration.
+[Watch the 57-second comparison and read the transcript](https://agent-source-lab.whwebeb65.chatgpt.site/guides/json-integers.html#json-video-title): numeric IDs, string IDs, and numeric overflow. The Chinese video combines actual webpage screenshots with original explanatory graphics, AI-assisted composition, and synthetic narration. The browser tool is free and requires no registration.
 
 ## The website
 
 AgentSource provides eight free browser-local tools with documented rules, sources and limits. The English page is an overview; full tool interfaces and guides are currently in Simplified Chinese. Preset links contain public example IDs rather than visitor input.
 
-In compatible browsers, an open tool page also exposes a WebMCP calculation action. It uses the same validated, visible form workflow. The website does not offer a remote calculation API. [Read the browser-agent guide](https://agent-source-lab.maple-poppy-4553.chatgpt.site/agents.html).
+In compatible browsers, an open tool page also exposes a WebMCP calculation action. It uses the same validated, visible form workflow. The website does not offer a remote calculation API. [Read the browser-agent guide](https://agent-source-lab.whwebeb65.chatgpt.site/agents.html).
 
 This repository contains independent learning examples. It does not include the complete website source or the separate engineering kit. For reproducible issues with these examples, use this repository's Issues. Attribute AgentSource and the relevant version when citing the original examples; third-party references retain their own terms.
 

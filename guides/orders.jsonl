@@ -1,0 +1,12 @@
+{"id":"CN-001","source":"订单 0012，客户说“还没付，等我一下”。","task":"id 为单号字符串，paid 为是否已支付的布尔值。","expected":{"id":"0012","paid":false},"before":{"id":"0012","paid":false},"after":{"id":"0012","paid":"false"}}
+{"id":"CN-002","source":"实付 39.90 元。请用整数分记录实付金额。","task":"amount_fen 为实付金额的整数分。","expected":{"amount_fen":3990},"before":{"amount_fen":399},"after":{"amount_fen":3990}}
+{"id":"CN-003","source":"单号 9007199254740993，保留原文作为字符串。","task":"id 为单号字符串。","expected":{"id":"9007199254740993"},"before":{"id":"9007199254740993"},"after":{"id":"9007199254740992"}}
+{"id":"CN-004","source":"只退运费 8 元，商品不退。退款金额按分。","task":"refund_fen 为退款分数（整数分），return_goods 为是否退回商品的布尔值。","expected":{"refund_fen":800,"return_goods":false},"before":{"refund_fen":800,"return_goods":true},"after":{"refund_fen":800,"return_goods":false}}
+{"id":"CN-005","source":"两杯冰美式，一杯热拿铁，按原顺序提取品名和杯数。","task":"items 为数组，每项包含 name（品名字符串）和 qty（杯数数字）。","expected":{"items":[{"name":"冰美式","qty":2},{"name":"热拿铁","qty":1}]},"before":{"items":[{"name":"冰美式","qty":2},{"name":"热拿铁","qty":1}]},"after":{"items":[{"name":"冰美式","qty":2},{"name":"热拿铁","qty":1}]}}
+{"id":"CN-006","source":"没留手机号。没有号码时返回 null。","task":"phone 为手机号字符串或 null。","expected":{"phone":null},"before":{"phone":null},"after":{"phone":null}}
+{"id":"CN-007","source":"收件人从小杨改成小梁，以最后一次为准。","task":"recipient 为最终收件人姓名字符串。","expected":{"recipient":"小梁"},"before":{"recipient":"小梁"},"after":{"recipient":"小梁"}}
+{"id":"CN-008","source":"券前 100 元，满减 20 元，运费 5 元，实付为多少分？","task":"amount_fen 为实付金额的整数分。","expected":{"amount_fen":8500},"before":{"amount_fen":8500},"after":{"amount_fen":8500}}
+{"id":"CN-009","source":"只看订单 0031，0032 是上一笔。","task":"id 为当前订单号字符串。","expected":{"id":"0031"},"before":{"id":"0031"},"after":{"id":"0031"}}
+{"id":"CN-010","source":"赠品取消了，主商品照常发。","task":"gift、ship 分别为是否附带赠品和是否发主商品的布尔值。","expected":{"gift":false,"ship":true},"before":{"gift":false,"ship":true},"after":{"gift":false,"ship":true}}
+{"id":"CN-011","source":"周六送货，备注原文为“门口放，别按铃”。","task":"note 为备注原文，day 为送货日（周几），均为字符串。","expected":{"note":"门口放，别按铃","day":"周六"},"before":{"note":"门口放，别按铃","day":"周六"},"after":{"note":"门口放，别按铃","day":"周六"}}
+{"id":"CN-012","source":"顾客已付订金，尾款还没付。","task":"deposit_paid、balance_paid 分别为订金、尾款是否已付的布尔值。","expected":{"deposit_paid":true,"balance_paid":false},"before":{"deposit_paid":true,"balance_paid":false},"after":{"deposit_paid":true,"balance_paid":false}}
