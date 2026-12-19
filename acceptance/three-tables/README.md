@@ -1,6 +1,8 @@
 # 两版都是 9/10，哪一单变了？
 
-[在线对齐实验](https://whwebeb65-del.github.io/agentsource-examples/#zh) · [GitHub 下载试对包](https://github.com/whwebeb65-del/agentsource-examples/releases/download/v1.4.0/three-table-trial.zip) · [官网备用下载](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip) · [查看试用范围](https://agent-source-lab.whwebeb65.chatgpt.site/teams#trial) · [一张合并表的免费验收工具](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance)
+[在线对齐实验](https://whwebeb65-del.github.io/agentsource-examples/#zh) · [GitHub 下载试对包](https://github.com/whwebeb65-del/agentsource-examples/releases/download/v1.4.0/three-table-trial.zip) · [官网抽查版](https://agent-source-lab.whwebeb65.chatgpt.site/samples/three-table-trial.zip) · [查看试用范围](https://agent-source-lab.whwebeb65.chatgpt.site/teams#trial) · [一张合并表的免费验收工具](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance)
+
+GitHub v1.4.0 每表最多 10 条。官网新版可勾选大表抽查，每张表最多 1 万条、1 MB。只核对参考表前 10 单的一个字段，不足 10 单则全部选取。下方 SHA-256 只对应 v1.4.0。
 
 三份 CSV 来自同一批合成订单。表头不同，行序不同。直接对比文件行号会把不同的订单配成一对。
 
@@ -29,4 +31,4 @@
 
 Use de-identified UTF-8 CSV files only. The trial compares a single field across 1 to 10 rows per file, up to 1 MB and 256 columns each. Processing is local. Keep any public questions synthetic.
 
-ZIP SHA-256 `3b3e115a0329a001f9a5a300d954c9f3fae522fea20bd6cfe9030f69ad640131`
+GitHub v1.4.0 ZIP SHA-256 `3b3e115a0329a001f9a5a300d954c9f3fae522fea20bd6cfe9030f69ad640131`

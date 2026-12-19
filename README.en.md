@@ -4,11 +4,15 @@
 
 [Ask about the team workflow](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) in a public issue. Select a generic scenario only. Never include company details, credentials, real records or contact information.
 
+## Did CI check the candidate you intend to ship?
+
+One candidate passes with 998 correct orders. The other two each match 999 but violate a segment or payment rule. [Run the local report check](acceptance/target/README.md#check-the-expected-release-target) to see how an unexpected target stops the build. Uses synthetic aggregates, Node.js 22+ and no dependencies.
+
 ## Which order changed when both scores stayed at 9/10?
 
 [Interactive alignment lab](https://whwebeb65-del.github.io/agentsource-examples/#en) · [Offline three-CSV trial](https://github.com/whwebeb65-del/agentsource-examples/releases/download/v1.4.0/three-table-trial.zip) · [Column mapping, fixtures and expected results](acceptance/three-tables/README.md)
 
-Extract and open `trial.html` locally. Join the three shuffled CSVs on their sample IDs. Order 4 is fixed while order 7 regresses. Try one field on up to 10 de-identified rows per file. No account or model key required. The interface is in Chinese.
+Extract and open `trial.html` locally. Join the three shuffled CSVs on their sample IDs. Order 4 is fixed while order 7 regresses. Try one field on up to 10 de-identified rows per file. No account or model key required. The interface is in Chinese. The [website edition](https://agent-source-lab.whwebeb65.chatgpt.site/teams#trial) can also sample the first ten reference IDs across shuffled exports of up to 10,000 rows and 1 MB each.
 
 In browsers with WebMCP, call `agentsource_check_alignment` with `{"variant":"original","mode":"id"}`. Switch just the mode to `"position"` and both counts fall from 9 to 1. Set the variant to `"missing"` to get null scores. The controls and read-only action use the same local function. Run `node --test alignment.test.mjs` to check the fixtures against the CSV files.
 

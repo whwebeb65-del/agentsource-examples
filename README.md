@@ -6,11 +6,17 @@
 
 [团队试点公开咨询](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) · 选择通用场景即可，无需赞助。请勿公开真实订单、公司信息或联系方式。
 
+## 最高分能直接上线吗？
+
+三份候选分别对了 999、998、999 单。第一份未达到小渠道门槛，第三份错在付款状态，只有第二份符合本例规则。[切换上线目标](https://agent-source-lab.whwebeb65.chatgpt.site/teams#compare)或[在本机校验对照报告](acceptance/target/README.md)。故意传入错误目标，看看流水线为什么应该停止。
+
 ## 三张表顺序不同，怎么知道 AI 改错了哪一单？
 
 [按行与按编号交互实验](https://whwebeb65-del.github.io/agentsource-examples/#zh) · [离线试对三份 CSV](https://github.com/whwebeb65-del/agentsource-examples/releases/download/v1.4.0/three-table-trial.zip) · [列映射与反例](acceptance/three-tables/README.md) · [查看分组验收与自动复验](https://agent-source-lab.whwebeb65.chatgpt.site/teams)
 
 两版都对了 9 单。用编号对齐后，第 4 单修好了，第 7 单却又错了。解压打开 `trial.html` 即可重现。也能换成三份脱敏 CSV，每表最多 10 条、核对 1 个字段，全程在本机完成。
+
+[55 秒视频演示](https://www.bilibili.com/video/BV1XeUnznEVi/) · [官网大表抽查版](https://agent-source-lab.whwebeb65.chatgpt.site/teams#trial)还可从每份最多 1 万条、1 MB 的乱序表中按参考表前 10 个编号抽查。只评分抽中的样本。
 
 浏览器支持 WebMCP 时，可以调用 `agentsource_check_alignment`，传入 `{"variant":"original","mode":"id"}`。只将 `mode` 改成 `"position"`，两版的相同值都会从 9 变成 1。将 `variant` 改成 `"missing"`，程序会拒绝给分。网页按钮和智能体使用同一段代码。运行 `node --test alignment.test.mjs` 可对照三份 CSV 独立验证。
 
