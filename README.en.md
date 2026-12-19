@@ -2,6 +2,23 @@
 
 [Compare two sets of order extractions in your browser](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [Free browser tools](https://agent-source-lab.whwebeb65.chatgpt.site/en/) · [中文说明](README.md)
 
+## Block a release even when accuracy rises from 97% to 99%
+
+[Try the batch review](https://agent-source-lab.whwebeb65.chatgpt.site/tools/batch-acceptance) · [Input and policy guide in Chinese](acceptance/README.md) · [Offline browser tool](https://agent-source-lab.whwebeb65.chatgpt.site/samples/order-review.zip)
+
+In 100 synthetic orders, the previous version gets the note on row 17 wrong. The replacement fixes the note but marks an unpaid order as paid. Row-level regressions stay at zero. Requiring zero critical-field errors catches the change.
+
+Run these commands separately from the repository root with Node.js 22+. The first run exits with `1` for a blocked release. Correcting only the payment flag makes the second run exit with `0`. Invalid inputs exit with `2`.
+
+```sh
+node acceptance/acceptance.mjs acceptance/orders.csv acceptance/rules.json
+node acceptance/acceptance.mjs acceptance/corrected.jsonl acceptance/rules.json --format junit
+```
+
+The [policy](acceptance/rules.json) checks minimum sample count, pass rate, regressions, critical errors and reference coverage per key. Compare up to 10,000 records within the character limits. CSV and TSV preserve cell text. JSONL compares typed values. Reports include rule field names and use row numbers for review. Use de-identified inputs.
+
+[Review CSV](acceptance/expected.csv) · [Markdown summary](acceptance/expected.md) · [JUnit XML](acceptance/expected.xml) · [Local ID check over loopback HTTP](guides/order-id-check.mjs)
+
 ## Both versions scored 10/12. Which two orders regressed?
 
 A prompt change fixed two orders and broke two that used to pass. The total stayed flat. Run the [A/B regression check](guides/order-regression.mjs) on [12 synthetic Chinese orders](guides/orders.jsonl) to find all four changes by order. Both sets of outputs are illustrative and say nothing about the performance of a real model.
@@ -100,7 +117,7 @@ node examples.mjs
 npm test
 ```
 
-The repository includes 35 tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
+The repository includes 50 tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
 
 ## Import the examples
 

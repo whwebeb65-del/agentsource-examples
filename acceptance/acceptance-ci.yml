@@ -1,0 +1,29 @@
+# Optional example. Copy to .github/workflows/acceptance.yml only after review.
+# Keep acceptance.mjs, corrected.jsonl and rules.json at the repository root.
+# Uses a manual trigger. Default example should pass. No secrets required.
+name: Order acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare synthetic orders and fail on a blocked run
+        run: node acceptance.mjs corrected.jsonl rules.json --format junit > acceptance.xml
+      - name: Retain the report for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: order-check
+          path: acceptance.xml
+          retention-days: 3
+          if-no-files-found: error

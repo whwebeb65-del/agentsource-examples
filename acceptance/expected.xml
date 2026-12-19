@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="源栈订单提取验收" tests="7" failures="1" errors="0" skipped="0">
+  <testcase classname="AgentSource.OrderAcceptance" name="样本数量"/>
+  <testcase classname="AgentSource.OrderAcceptance" name="新版整单通过率"/>
+  <testcase classname="AgentSource.OrderAcceptance" name="整单退步数"/>
+  <testcase classname="AgentSource.OrderAcceptance" name="关键字段错单数">
+    <failure type="AssertionError" message="实际 1，目标 ≤ 0">实际 1，目标 ≤ 0</failure>
+  </testcase>
+  <testcase classname="AgentSource.OrderAcceptance" name="参考覆盖 · order_id"/>
+  <testcase classname="AgentSource.OrderAcceptance" name="参考覆盖 · paid"/>
+  <testcase classname="AgentSource.OrderAcceptance" name="参考覆盖 · amount_fen"/>
+</testsuite>
