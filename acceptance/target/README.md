@@ -77,4 +77,4 @@ Exit 1 means the target matches but fails a release rule. Exit 2 can also mean t
 
 Pass the expected index from your build configuration, independently of the report. This check cannot verify the underlying orders, model identity, intended policy or provenance. Keep real reports private.
 
-[Compare the synthetic candidates](https://agent-source-lab.whwebeb65.chatgpt.site/teams#compare) · [Discuss a CI use case or ask about a team pilot](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml). GitHub issues are public. Please do not include reports or company details.
+[Compare the synthetic candidates](https://agent-source-lab.whwebeb65.chatgpt.site/teams#compare) · [Share your two runs or ask about CI and team pilots](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml). The final dropdown is optional. Choose an outcome only after running both checks. GitHub issues are public. Please leave out reports and company details.

@@ -1,52 +1,64 @@
-name: "团队验收适用性咨询 / Team workflow"
-description: "选择通用场景，了解免费工具或团队试点。请勿填写真实业务信息。"
-title: "[三表验收] 请帮我判断适用方式"
+name: "团队验收咨询 / Team workflow"
+description: "了解免费工具或团队试点。 / Ask about a workflow or a team pilot. No customer data."
+title: "[团队验收] 适用性咨询 / Team workflow question"
 body:
   - type: markdown
     attributes:
       value: |
-        **这里是公开讨论。** 标题可保留默认文字。只需选择通用场景，请勿留下公司、客户、订单、文件、日志、截图、联系方式或凭据。
-        你可以在这里查看答复。无需赞助或购买。提交问题不会创建订单。
+        **这里是公开讨论。** 可保留默认标题。只选通用场景，请勿留下公司、客户、订单、文件、日志、截图、联系方式或凭据。未试用也可以咨询，无需付款。提交不会创建订单。
+        **Public discussion.** Keep the default title and use generic choices. Do not share companies, customers, orders, files, logs, screenshots, contact details or credentials. No prior trial or payment is needed. This does not place an order.
   - type: dropdown
     id: scenario
     attributes:
-      label: "想先解决什么问题？"
+      label: "想先解决什么问题？ / What would help?"
       options:
-        - "想判断免费工具够不够"
-        - "三张表的列名和行序不一致"
-        - "想为不同渠道设置独立门槛"
-        - "改完要用同一批样本复验"
-        - "希望接入自动化测试"
-        - "比较 2–8 个候选版本，按指定目标验收"
-        - "想了解试点内容和费用"
+        - "判断免费工具够不够 / Check if the free tools are enough"
+        - "三张表的列名或行序不同 / Match three tables with different headers or row order"
+        - "分渠道设置门槛 / Set thresholds by channel"
+        - "同一批样本复验 / Retest the same batch"
+        - "接入自动化测试 / Automate checks in CI"
+        - "比较 2–8 个候选版本，按指定目标验收 / Check a release target among 2–8 candidates"
+        - "了解试点内容和费用 / Ask about pilot scope and pricing"
     validations:
       required: true
   - type: dropdown
     id: inputs
     attributes:
-      label: "可以用哪种合成样例演示？"
+      label: "想用哪种合成样例？ / Which synthetic example fits?"
       options:
-        - "一张合并表"
-        - "参考表、旧版和新版三张表"
-        - "参考表、旧版及多份候选结果"
-        - "只看演示，不确定格式"
+        - "一张合并表 / One combined table"
+        - "参考、旧版、新版三张表 / Reference, previous and new results"
+        - "参考表、旧版及多份候选结果 / Reference, baseline and multiple candidates"
+        - "只看演示，格式未定 / Demo only, format undecided"
     validations:
       required: true
   - type: dropdown
     id: environment
     attributes:
-      label: "希望在哪运行？"
+      label: "希望在哪运行？ / Where would you run it?"
       options:
-        - "只用浏览器"
-        - "本机命令行"
-        - "持续集成"
-        - "尚未决定"
+        - "只用浏览器 / Browser only"
+        - "本机命令行 / Local command line"
+        - "持续集成 / CI pipeline"
+        - "尚未决定 / Undecided"
     validations:
       required: true
+  - type: dropdown
+    id: target_run
+    attributes:
+      label: "选填，目标校验练习 / Optional release target exercise"
+      description: "只在亲自跑过时选择。先指定候选 2，再指定候选 1，报告不变。 / Only if you ran the example. Keep the report fixed and try candidate 2, then 1."
+      options:
+        - "第一次通过，第二次目标不符 / First passed, then target mismatch"
+        - "两次都通过 / Both passed"
+        - "两次都未通过 / Neither passed"
+        - "其他结果或无法运行 / Other outcome or could not run"
+    validations:
+      required: false
   - type: checkboxes
     id: public
     attributes:
-      label: "发布前检查"
+      label: "发布前检查 / Before posting"
       options:
-        - label: "知道此问题会公开，确认没有包含个人信息或内部数据"
+        - label: "我知道反馈会公开，不含个人或内部数据 / This is public and contains no personal or internal data"
           required: true
