@@ -2,6 +2,10 @@
 
 [English documentation](README.en.md) · [English website overview](https://agent-source-lab.whwebeb65.chatgpt.site/en/)
 
+**[免费试用 · 两轮都对了 999 单，能上线吗？](https://agent-source-lab.whwebeb65.chatgpt.site/pilot)** 在 1,000 条合成订单里找出新增错单，再看修正版如何通过复验。
+
+[用三份脱敏 CSV 在本机试对](https://agent-source-lab.whwebeb65.chatgpt.site/pilot#try)，按编号抽查 1–10 单的一个字段。也可[自愿反馈试用结果](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=pilot-feedback.yml)。反馈公开，只需勾选，请勿附上订单或文件。
+
 [在浏览器里对比两版订单提取结果](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [实战示例索引](https://agent-source-lab.whwebeb65.chatgpt.site/examples) · [B 站订单示例](https://t.bilibili.com/1283587432119271425)
 
 [团队试点公开咨询](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) · 选择通用场景即可，无需赞助。请勿公开真实订单、公司信息或联系方式。
@@ -194,7 +198,7 @@ JSON.parse('{"id":"9007199254740993"}').id // '9007199254740993'
 
 源栈提供订单对比、长 ID 转换和 8 款基础浏览器工具，包括JSON、Unix 时间戳、Base64、URL 解析、SHA-256、长度、光子能量、频率与周期。输入在浏览器内处理，页面提供来源与适用范围；没有远程计算 API。
 
-这个仓库提供独立的学习示例，完整网站源码与工程资料包不在这里发布。示例由 AI 辅助编写，已通过仓库内列出的 53 项测试。用于生产前，请按实际业务要求独立验证。
+这个仓库提供独立的学习示例，完整网站源码与工程资料包不在这里发布。示例由 AI 辅助编写，已通过仓库内列出的 69 项测试。用于生产前，请按实际业务要求独立验证。
 
 如需反馈，请提交与这些示例有关的 Issue，或到上方 B 站动态留言。引用这些原创例子时请注明源栈与具体版本。第三方规范适用其各自条款。
 

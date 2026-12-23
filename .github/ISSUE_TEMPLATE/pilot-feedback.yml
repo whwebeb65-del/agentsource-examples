@@ -1,0 +1,41 @@
+name: "试用反馈 / Pilot feedback"
+description: "选一次试用结果和一个需求。请勿提供业务资料。 / Choose a result and a need. No business data."
+title: "[试用反馈] 订单提取验收 / Order checks"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **此反馈公开可见。** 请保留默认标题，只选下方选项。反馈自愿，提交不会创建订单。
+        **This issue is public.** Keep the default title and use the choices below. Feedback is optional and creates no order.
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: "这次试用看到了什么？ / What did you try?"
+      options:
+        - "合成复验因新增错单被拦截 / Synthetic replay blocked a new error"
+        - "合成复验的修正版通过 / Corrected synthetic replay passed"
+        - "已用三份合成表完成试对 / Checked three sample CSVs"
+        - "已在本机用自己的三份脱敏表完成试对 / Checked my own three de-identified CSVs locally"
+        - "还没跑通，需要帮助 / Could not finish and need help"
+    validations:
+      required: true
+  - type: dropdown
+    id: need
+    attributes:
+      label: "最想了解哪一项？ / What would help next?"
+      options:
+        - "仅反馈试用结果 / Feedback only"
+        - "按订单编号对齐不同表头 / Match orders across different column names"
+        - "按渠道分别设置通过门槛 / Set thresholds by channel"
+        - "复验时拦截新增错单 / Block new errors between runs"
+        - "接入自动化验收 / Add checks to CI"
+        - "咨询团队试点范围和费用 / Ask about team pilot scope and pricing"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "发布前检查 / Before posting"
+      options:
+        - label: "确认不含公司、联系方式、真实订单或内部资料（含截图、文件和密钥） / No company or contact details, real orders, private files, screenshots or secrets."
+          required: true

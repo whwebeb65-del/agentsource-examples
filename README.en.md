@@ -1,5 +1,9 @@
 # AgentSource Examples
 
+**[Free replay in Chinese · Would you ship if both runs scored 999/1,000?](https://agent-source-lab.whwebeb65.chatgpt.site/pilot)** Find the new error in a synthetic order batch, then see why the corrected version passes.
+
+[Try three de-identified CSVs locally](https://agent-source-lab.whwebeb65.chatgpt.site/pilot#try) to check one field on 1–10 orders by ID. [Optional public feedback](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=pilot-feedback.yml) uses fixed choices. Keep orders and files private.
+
 [Compare two sets of order extractions in your browser](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [Free browser tools](https://agent-source-lab.whwebeb65.chatgpt.site/en/) · [中文说明](README.md)
 
 [Ask about the team workflow](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) in a public issue. Select a generic scenario only. Never include company details, credentials, real records or contact information.
@@ -143,7 +147,7 @@ node examples.mjs
 npm test
 ```
 
-The repository includes 53 tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
+The repository includes 69 tests. The examples are educational and AI-assisted; passing these tests is not a production audit.
 
 ## Import the examples
 
