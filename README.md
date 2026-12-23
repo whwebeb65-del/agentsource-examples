@@ -8,7 +8,11 @@
 
 [在浏览器里对比两版订单提取结果](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [实战示例索引](https://agent-source-lab.whwebeb65.chatgpt.site/examples) · [B 站订单示例](https://t.bilibili.com/1283587432119271425)
 
-[团队试点公开咨询](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) · 选择通用场景即可，无需赞助。请勿公开真实订单、公司信息或联系方式。
+**免费示例和企业版有什么区别？** 本仓库和 Releases 里的示例可免费下载，包含单表验收、CI 示例和三表抽查。要让运营每周复验同一批订单，可用[源栈企业版 1.0.0](https://agent-source-lab.whwebeb65.chatgpt.site/teams)在本机对齐三张表、按渠道设规则，列出已修好和新出错的订单。命令行还能对照 2–8 份候选结果并导出 JUnit 报告。
+
+[爱发电购买企业版 · ¥199 一次](https://afdian.com/item/456c328efeb411f183f7525400c8052f) · 本人或一家机构最多 5 人内部长期使用本版，附 30 天下载、启动和随附示例排障支持。付款后按订单自动回复领取，完整企业版未放入本仓库。
+
+[团队公开咨询](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) · 选择通用场景即可，无需赞助。请勿公开真实订单、公司信息或联系方式。
 
 ## 最高分能直接上线吗？
 
@@ -56,7 +60,7 @@ node acceptance/acceptance.mjs acceptance/corrected.jsonl acceptance/rules.json 
 - [规则文件](acceptance/rules.json)控制最少样本量、通过率、退步上限、关键错单上限和每个关键字段的参考覆盖率。每次最多 10,000 条，另有字符限制。
 - [复核表](acceptance/expected.csv)按样本序号定位。评审看 [Markdown 摘要](acceptance/expected.md)，构建流程读取退出码和 [JUnit XML](acceptance/expected.xml)。请只使用脱敏样本，报告保留规则字段名。
 - [单号验收](guides/order-id-check.mjs)可独立运行。两份字符串单号都能通过示例接口的格式检查，对照原始单号才能找出错号。
-- 如果团队想合并多套表头、按业务线设规则，或接入已有构建流程，可用[企业试点需求单](https://agent-source-lab.whwebeb65.chatgpt.site/teams#contact)整理范围。免费示例无需购买，试点按需求另行沟通。
+- 如果还需要定制表头、多业务线规则或接入既有流程，可用[企业需求单](https://agent-source-lab.whwebeb65.chatgpt.site/teams#contact)整理问题。定制服务不含在企业版价格内。
 
 ## 两版都答对了 10/12，哪两单退步了？
 

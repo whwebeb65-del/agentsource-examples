@@ -2,6 +2,7 @@
 
 Compare the same ten synthetic delivery predictions by position or by shared order ID. No account, model calls, file access or personal inputs. A positional match on different orders does not measure model accuracy.
 
+- [Full three-table acceptance and channel-specific release rules](https://agent-source-lab.whwebeb65.chatgpt.site/teams) are available separately in AgentSource Team 1.0.0 for CNY 199, one-time, for up to five internal users. The public demo and samples remain free.
 - [English demo](./#en)
 - [中文演示](./#zh)
 - [Standalone JavaScript module](./alignment.js)

@@ -6,6 +6,10 @@
 
 [Compare two sets of order extractions in your browser](https://agent-source-lab.whwebeb65.chatgpt.site/tools/ai-json) · [Free browser tools](https://agent-source-lab.whwebeb65.chatgpt.site/en/) · [中文说明](README.md)
 
+**Free examples and the paid edition.** This repository and its releases remain free to download. [AgentSource Team 1.0.0](https://agent-source-lab.whwebeb65.chatgpt.site/teams) adds an offline three-table workbench, per-channel rules, repeat checks that separate fixes from new errors, and a CLI for comparing 2–8 candidates. The full package is sold separately.
+
+[Buy on Afdian · CNY 199 once](https://afdian.com/item/456c328efeb411f183f7525400c8052f) for ongoing internal use of this version by one buyer or one organization, up to five users. Includes 30 days of help with downloads, startup and the included examples. The product and order instructions are in Chinese. See the listing for terms.
+
 [Ask about the team workflow](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml) in a public issue. Select a generic scenario only. Never include company details, credentials, real records or contact information.
 
 ## Did CI check the candidate you intend to ship?
@@ -20,7 +24,7 @@ Open `trial.html` and choose **试试 100 单乱序表**. In the first ten refer
 
 Run `node acceptance/three-tables/sampling-demo.mjs` from the repository root. The same synthetic fixture scores 99/100 before and 98/100 after. The `missed` array shows which regression the first ten IDs missed. This demo accepts no files or model keys.
 
-The [online trial](https://agent-source-lab.whwebeb65.chatgpt.site/pilot#try) and offline HTML are in Chinese. Each handles three de-identified UTF-8 CSVs locally, up to 1 MB and 256 columns per file. Default mode checks 1–10 rows. Sampling accepts up to 10,000 rows per file and checks one field for the first ten reference IDs only. For full-batch regression checks, per-channel thresholds or CI, [ask about a team pilot](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=pilot-feedback.yml).
+The [online trial](https://agent-source-lab.whwebeb65.chatgpt.site/pilot#try) and offline HTML are in Chinese. Each handles three de-identified UTF-8 CSVs locally, up to 1 MB and 256 columns per file. Default mode checks 1–10 rows. Sampling accepts up to 10,000 rows per file and checks one field for the first ten reference IDs only. For complete three-table reruns or per-channel release rules, [see how the team workbench works](https://agent-source-lab.whwebeb65.chatgpt.site/teams#workbench).
 
 In browsers with WebMCP, call `agentsource_check_alignment` with `{"variant":"original","mode":"id"}`. Switch just the mode to `"position"` and both counts fall from 9 to 1. Set the variant to `"missing"` to get null scores. The controls and read-only action use the same local function. Run `node --test alignment.test.mjs` to check the fixtures against the CSV files.
 
