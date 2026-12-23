@@ -1,35 +1,60 @@
-name: "试用反馈 / Pilot feedback"
-description: "选一次试用结果和一个需求。请勿提供业务资料。 / Choose a result and a need. No business data."
+name: "试用反馈与咨询 / Pilot feedback and inquiries"
+description: "反馈一次试用或直接咨询，无需提供业务资料。 / Share one trial or ask before trying."
 title: "[试用反馈] 订单提取验收 / Order checks"
 body:
   - type: markdown
     attributes:
       value: |
-        **此反馈公开可见。** 请保留默认标题，只选下方选项。反馈自愿，提交不会创建订单。
-        **This issue is public.** Keep the default title and use the choices below. Feedback is optional and creates no order.
+        **公开可见，含 GitHub 用户名。** 无需实名。请保留默认标题，仅选择同一次试用的来源和观察。未试用也可咨询，提交不会下单。
+        **Public, including your GitHub handle.** No real name needed. Keep the title and select one attempt. You can ask before trying. No order is placed.
+  - type: dropdown
+    id: source
+    attributes:
+      label: "选一次试用 / Which example or files?"
+      options:
+        - "千单同分示例 / 1,000 orders, same score"
+        - "换一份修正版 / Corrected replay"
+        - "三表配套样例（含下载后导入） / Sample CSVs, including imported examples"
+        - "导入三表，不说明来源 / Imported CSVs, source undisclosed"
+        - "自己的三份脱敏表 / My own de-identified CSVs"
+        - "未试用 / Not tried yet"
+    validations:
+      required: true
   - type: dropdown
     id: outcome
     attributes:
-      label: "这次试用看到了什么？ / What did you try?"
+      label: "同一次操作看到了什么？ / What did you observe?"
       options:
-        - "合成复验因新增错单被拦截 / Synthetic replay blocked a new error"
-        - "合成复验的修正版通过 / Corrected synthetic replay passed"
-        - "已用三份合成表完成试对 / Checked three sample CSVs"
-        - "已在本机用自己的三份脱敏表完成试对 / Checked my own three de-identified CSVs locally"
-        - "还没跑通，需要帮助 / Could not finish and need help"
+        - "修好第 997 单，第 5 单新增错误，复验拦截 / Fixed 997, new error on 5 blocked release"
+        - "修好第 997 单，无新增错单，复验通过 / Fixed 997, no new errors, replay passed"
+        - "三表示例修好第 4 单，第 7 单新增差异 / Sample CSVs fixed 4 but introduced an error on 7"
+        - "按编号对齐后看到逐单核对结果 / Saw per-order results matched by ID"
+        - "缺号或重号，未能评分 / Missing or duplicate IDs stopped scoring"
+        - "其他结果或未跑通 / Other result or could not finish"
+        - "未试用，暂无结果 / Not tried yet, no result"
+    validations:
+      required: true
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: "最接近的场景 / Which task fits best?"
+      options:
+        - "整批对齐三表并复用列映射 / Reuse column mappings across batches"
+        - "按渠道分别设置通过门槛 / Set thresholds by channel"
+        - "复验时拦截新增错单 / Block new errors between runs"
+        - "接入自动化验收 / Add checks to CI"
+        - "暂无具体场景 / No specific task yet"
     validations:
       required: true
   - type: dropdown
     id: need
     attributes:
-      label: "最想了解哪一项？ / What would help next?"
+      label: "这次的意向 / What would help next?"
       options:
-        - "仅反馈试用结果 / Feedback only"
-        - "按订单编号对齐不同表头 / Match orders across different column names"
-        - "按渠道分别设置通过门槛 / Set thresholds by channel"
-        - "复验时拦截新增错单 / Block new errors between runs"
-        - "接入自动化验收 / Add checks to CI"
-        - "咨询团队试点范围和费用 / Ask about team pilot scope and pricing"
+        - "仅反馈 / Feedback only"
+        - "需要使用帮助 / Help with the trial"
+        - "想了解团队版交付和费用 / Team delivery and pricing"
+        - "想评估团队试点 / Explore a team pilot"
     validations:
       required: true
   - type: checkboxes
@@ -37,5 +62,5 @@ body:
     attributes:
       label: "发布前检查 / Before posting"
       options:
-        - label: "确认不含公司、联系方式、真实订单或内部资料（含截图、文件和密钥） / No company or contact details, real orders, private files, screenshots or secrets."
+        - label: "不含公司、联系方式、订单、截图或内部资料 / No company or contact details, orders, screenshots or internal data."
           required: true
