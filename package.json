@@ -1,9 +1,9 @@
 {
   "name": "agentsource-examples",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "description": "Batch acceptance checks for AI order extraction, CSV and JSONL fixtures, JUnit reports and reproducible examples for timestamps, UTF-8, URL parameters and JSON precision.",
   "engines": {"node": ">=22"},
-  "scripts": {"test": "node --test examples.test.mjs order-regression.test.mjs field-reviews.test.mjs order-sheet.test.mjs acceptance.test.mjs batch-gate.test.mjs alignment.test.mjs target.test.mjs", "demo": "node examples.mjs"}
+  "scripts": {"test": "node --test examples.test.mjs order-regression.test.mjs field-reviews.test.mjs order-sheet.test.mjs acceptance.test.mjs batch-gate.test.mjs alignment.test.mjs sampling-demo.test.mjs target.test.mjs", "demo": "node examples.mjs"}
 }

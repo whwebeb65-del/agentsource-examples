@@ -14,9 +14,13 @@ One candidate passes with 998 correct orders. The other two each match 999 but v
 
 ## Which order changed when both scores stayed at 9/10?
 
-[Interactive alignment lab](https://whwebeb65-del.github.io/agentsource-examples/#en) · [Offline three-CSV trial](https://github.com/whwebeb65-del/agentsource-examples/releases/download/v1.4.0/three-table-trial.zip) · [Column mapping, fixtures and expected results](acceptance/three-tables/README.md)
+[Interactive alignment lab](https://whwebeb65-del.github.io/agentsource-examples/#en) · [Offline three-CSV trial](https://github.com/whwebeb65-del/agentsource-examples/releases/download/v1.5.0/three-table-trial.zip) · [Column mapping, fixtures and expected results](acceptance/three-tables/README.md)
 
-Extract and open `trial.html` locally. Join the three shuffled CSVs on their sample IDs. Order 4 is fixed while order 7 regresses. Try one field on up to 10 de-identified rows per file. No account or model key required. The interface is in Chinese. The [website edition](https://agent-source-lab.whwebeb65.chatgpt.site/teams#trial) can also sample the first ten reference IDs across shuffled exports of up to 10,000 rows and 1 MB each.
+Open `trial.html` and choose **试试 100 单乱序表**. In the first ten reference IDs, both versions match 9/10. Order 4 is fixed and order 7 regresses. What happened to order 53?
+
+Run `node acceptance/three-tables/sampling-demo.mjs` from the repository root. The same synthetic fixture scores 99/100 before and 98/100 after. The `missed` array shows which regression the first ten IDs missed. This demo accepts no files or model keys.
+
+The [online trial](https://agent-source-lab.whwebeb65.chatgpt.site/pilot#try) and offline HTML are in Chinese. Each handles three de-identified UTF-8 CSVs locally, up to 1 MB and 256 columns per file. Default mode checks 1–10 rows. Sampling accepts up to 10,000 rows per file and checks one field for the first ten reference IDs only. For full-batch regression checks, per-channel thresholds or CI, [ask about a team pilot](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=pilot-feedback.yml).
 
 In browsers with WebMCP, call `agentsource_check_alignment` with `{"variant":"original","mode":"id"}`. Switch just the mode to `"position"` and both counts fall from 9 to 1. Set the variant to `"missing"` to get null scores. The controls and read-only action use the same local function. Run `node --test alignment.test.mjs` to check the fixtures against the CSV files.
 

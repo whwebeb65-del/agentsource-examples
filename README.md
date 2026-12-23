@@ -16,11 +16,15 @@
 
 ## 三张表顺序不同，怎么知道 AI 改错了哪一单？
 
-[按行与按编号交互实验](https://whwebeb65-del.github.io/agentsource-examples/#zh) · [离线试对三份 CSV](https://github.com/whwebeb65-del/agentsource-examples/releases/download/v1.4.0/three-table-trial.zip) · [列映射与反例](acceptance/three-tables/README.md) · [查看分组验收与自动复验](https://agent-source-lab.whwebeb65.chatgpt.site/teams)
+[按行与按编号交互实验](https://whwebeb65-del.github.io/agentsource-examples/#zh) · [离线试对三份 CSV](https://github.com/whwebeb65-del/agentsource-examples/releases/download/v1.5.0/three-table-trial.zip) · [列映射与反例](acceptance/three-tables/README.md) · [查看分组验收与自动复验](https://agent-source-lab.whwebeb65.chatgpt.site/teams)
 
-两版都对了 9 单。用编号对齐后，第 4 单修好了，第 7 单却又错了。解压打开 `trial.html` 即可重现。也能换成三份脱敏 CSV，每表最多 10 条、核对 1 个字段，全程在本机完成。
+解压后打开 `trial.html`，选「试试 100 单乱序表」。前 10 个编号，两版都对了 9 单。第 4 单修好了，第 7 单却又错了。**第 53 单呢？** 它不在抽查范围内。
 
-[55 秒视频演示](https://www.bilibili.com/video/BV1XeUnznEVi/) · [官网大表抽查版](https://agent-source-lab.whwebeb65.chatgpt.site/teams#trial)还可从每份最多 1 万条、1 MB 的乱序表中按参考表前 10 个编号抽查。只评分抽中的样本。
+在仓库根目录运行 `node acceptance/three-tables/sampling-demo.mjs`，可以对照同一组合成数据。看 `all`，整批正确数从 99 降到 98。看 `missed`，漏掉的是 `T-053`。脚本仅演示合成订单，不读取业务表。
+
+[55 秒对齐演示](https://www.bilibili.com/video/BV1XeUnznEVi/) · [免费在线试对](https://agent-source-lab.whwebeb65.chatgpt.site/pilot#try) · [给同事的验收核对单](https://agent-source-lab.whwebeb65.chatgpt.site/pilot-sheet)
+
+在线和离线试用均可选三份脱敏 CSV。每表至多 1 MB、256 列，默认 1–10 条。勾选抽查后每表最多 1 万条，按参考表前 10 个编号核对一个字段。整批复验、分渠道设限或接入 CI，可[咨询团队版](https://agent-source-lab.whwebeb65.chatgpt.site/pilot#feedback)。
 
 浏览器支持 WebMCP 时，可以调用 `agentsource_check_alignment`，传入 `{"variant":"original","mode":"id"}`。只将 `mode` 改成 `"position"`，两版的相同值都会从 9 变成 1。将 `variant` 改成 `"missing"`，程序会拒绝给分。网页按钮和智能体使用同一段代码。运行 `node --test alignment.test.mjs` 可对照三份 CSV 独立验证。
 
