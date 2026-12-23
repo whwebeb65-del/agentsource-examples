@@ -42,6 +42,39 @@ Get-Content -LiteralPath acceptance/target/comparison.json -Raw -Encoding utf8 |
 
 ## Check the expected release target
 
-Run the first shell block from the repository root with Node.js 22+. No dependencies or network access are needed. The included synthetic report targets candidate 2. It matches 998 of 1,000 orders. The two higher-scoring candidates violate a segment threshold or a critical field rule.
+A CI job is about to release candidate 1. A passing report arrives for the same 1,000 test orders. Should the job continue? Check which candidate the report actually evaluated before trusting its result.
 
-Supply the expected index independently from your build configuration. Exit 0 continues, 1 blocks the matching candidate on its rules, and 2 stops the build on a mismatched target or inconsistent input. Only the first command should succeed. The check covers aggregate consistency in the v1.0 report. It cannot verify raw inputs, model identity, completeness of the intended policy or provenance. Keep real reports private.
+Use Node.js 22+ in the repository root. The fixture contains aggregate results for synthetic orders. After downloading the example you can run it offline, with no package install or model credentials. Run the commands separately if your shell stops on errors.
+
+**Bash or another POSIX shell**
+
+```sh
+node acceptance/target/check-target.mjs 2 < acceptance/target/comparison.json
+echo "$?"
+node acceptance/target/check-target.mjs 1 < acceptance/target/comparison.json
+echo "$?"
+```
+
+**PowerShell 7**
+
+```powershell
+Get-Content -Raw -Encoding utf8 acceptance/target/comparison.json | node acceptance/target/check-target.mjs 2
+$LASTEXITCODE
+Get-Content -Raw -Encoding utf8 acceptance/target/comparison.json | node acceptance/target/check-target.mjs 1
+$LASTEXITCODE
+```
+
+**Compare the two runs**
+
+| Expected candidate | Report target | Exit | Decision |
+| --- | --- | --- | --- |
+| 2 | 2 | 0 | Candidate 2 passes the configured checks. |
+| 1 | 2 | 2 | Stop. The passing report belongs to another candidate. |
+
+Exit 1 means the target matches but fails a release rule. Exit 2 can also mean the input is invalid. Run `node --test target.test.mjs` to see both failure modes. The exercise only checks aggregate consistency within this v1.0 report format.
+
+**Why the higher scores lost.** Candidate 2 matches 998 of 1,000 orders. Candidate 1 matches 999 but falls below the minimum for a small channel. Candidate 3 also matches 999 but gets a payment status wrong. Changing the expected index does not re-evaluate a candidate. A different release needs its own report.
+
+Pass the expected index from your build configuration, independently of the report. This check cannot verify the underlying orders, model identity, intended policy or provenance. Keep real reports private.
+
+[Compare the synthetic candidates](https://agent-source-lab.whwebeb65.chatgpt.site/teams#compare) · [Discuss a CI use case or ask about a team pilot](https://github.com/whwebeb65-del/agentsource-examples/issues/new?template=team-trial.yml). GitHub issues are public. Please do not include reports or company details.
